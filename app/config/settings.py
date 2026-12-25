@@ -17,6 +17,13 @@ class Settings(BaseSettings):
     log_level: str = "INFO"
     database_url: str
     qdrant_url: str = "http://localhost:6333"
+    openrouter_api_key: str
+    embedding_model: str
+    search_k: int
+    qdrant_collection_name: str = "CSRAG"
+
+    chunk_size: int;
+    chunk_overlap: int;
 
     @field_validator("database_url")
     @classmethod
