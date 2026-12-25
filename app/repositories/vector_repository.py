@@ -6,6 +6,7 @@ from app.config.settings import Settings;
 from langchain_voyageai import VoyageAIEmbeddings;
 from qdrant_client.http.models import Distance, VectorParams;
 from uuid import UUID;
+from qdrant_client.models import FieldCondition, Filter, FilterSelector, MatchValue
 
 class VectorRepository :
 
@@ -58,3 +59,19 @@ class VectorRepository :
 
     def search(self, query: str) -> list[Document] :
         return self.store.similarity_search(query=query, k=self.search_k);
+
+    def delete_documents(self, document_id: UUID) ->None :
+        self.client.delete(
+            collection_name=self.collection_name,
+            points_selector=FilterSelector(
+                filter=Filter(
+                    must=[
+                        FieldCondition(
+                            key="metadata.document_id",
+                            match=MatchValue(value=str(document_id))
+                        )
+                    ]
+                )
+            ),
+            wait=True
+        );
