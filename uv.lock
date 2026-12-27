@@ -897,6 +897,21 @@ wheels = [
 ]
 
 [[package]]
+name = "langchain-tavily"
+version = "0.2.18"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "aiohttp" },
+    { name = "langchain" },
+    { name = "langchain-core" },
+    { name = "requests" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/d6/6c/b309ef3062b189a82463dc93553804566e71aa393f9ba8954750793c1a6f/langchain_tavily-0.2.18.tar.gz", hash = "sha256:cd7859ae1a6ce79236580ef67072ff5fc43c7ded94e7eac38ff04209ca85a320", size = 25378, upload-time = "2026-04-16T15:23:24.526Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/71/9c/0c043e4434b1823f0ac194f66036cbb0569275a99dcb890e0891ecd34fb2/langchain_tavily-0.2.18-py3-none-any.whl", hash = "sha256:dccf3ad1c50e2cb2a89bec11727555805c9df8abd42c1f3ad42ccad86e28aa44", size = 30814, upload-time = "2026-04-16T15:23:23.424Z" },
+]
+
+[[package]]
 name = "langchain-text-splitters"
 version = "1.2.0"
 source = { registry = "https://pypi.org/simple" }
@@ -2073,12 +2088,14 @@ dependencies = [
     { name = "fastapi" },
     { name = "langchain" },
     { name = "langchain-qdrant" },
+    { name = "langchain-tavily" },
     { name = "langchain-voyageai" },
     { name = "psycopg", extra = ["binary"] },
     { name = "pydantic-settings" },
     { name = "pypdf" },
     { name = "qdrant-client" },
     { name = "sqlalchemy" },
+    { name = "typesafe-sdk" },
     { name = "uvicorn" },
     { name = "voyageai" },
 ]
@@ -2097,12 +2114,14 @@ requires-dist = [
     { name = "fastapi", specifier = ">=0.115" },
     { name = "langchain", specifier = ">=1.7.1" },
     { name = "langchain-qdrant", specifier = ">=1.1.0" },
+    { name = "langchain-tavily", specifier = ">=0.2.18" },
     { name = "langchain-voyageai", specifier = ">=0.4.1" },
     { name = "psycopg", extras = ["binary"], specifier = ">=3.3.10" },
     { name = "pydantic-settings", specifier = ">=2.6" },
     { name = "pypdf", specifier = ">=7.4.2" },
     { name = "qdrant-client", specifier = ">=1.21.0" },
     { name = "sqlalchemy", specifier = ">=2.1.10" },
+    { name = "typesafe-sdk", specifier = ">=0.7.6" },
     { name = "uvicorn", specifier = ">=0.32" },
     { name = "voyageai", specifier = ">=0.6.1" },
 ]
@@ -2313,6 +2332,25 @@ source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/ee/9f/c5201d42a484c061e528825fc8e2d565f5abd50a4ced6fb7d29c4ec99b2b/truststore-0.10.5.tar.gz", hash = "sha256:30d36967ccaded5cbb38d602c433f53600036c79d502f4533a49b60a03bbefcd", size = 28091, upload-time = "2026-10-12T22:27:31.808Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/51/e9/3a7820be2bb0fe53b6bc9c3be26d3d1158004e4c3ab953aa6840b955b1e9/truststore-0.10.5-py3-none-any.whl", hash = "sha256:9aaaedaefaf06d8b206278cf8b5012bc897f485a874503501e12d776df78951c", size = 19017, upload-time = "2026-10-12T22:27:30.377Z" },
+]
+
+[[package]]
+name = "typesafe-sdk"
+version = "0.7.6"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "anyio" },
+    { name = "httpx2" },
+    { name = "packaging" },
+    { name = "pydantic" },
+    { name = "pydantic-core" },
+    { name = "tenacity" },
+    { name = "truststore", marker = "sys_platform != 'emscripten'" },
+    { name = "typing-extensions" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/c0/79/a97acbe27941c8d07c69d3e86bc23621bc48f417d40d78d32efc0d61394e/typesafe_sdk-0.7.6.tar.gz", hash = "sha256:f2d9757bee46f7435c405ecb5763344b14daecd5043f176eac291a8b5ca33609", size = 34224, upload-time = "2026-11-25T10:50:27.02Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/7b/db/0aacea030d67eaa83fc7bf2ade814377794f7901c831677b651587d56014/typesafe_sdk-0.7.6-py3-none-any.whl", hash = "sha256:a558ed92367a1ff6bac9c69e072e845f730515cbd604e383da879b5b4a16371b", size = 50000, upload-time = "2026-11-25T10:50:25.853Z" },
 ]
 
 [[package]]

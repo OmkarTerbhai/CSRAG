@@ -25,6 +25,15 @@ class Settings(BaseSettings):
     chunk_size: int;
     chunk_overlap: int;
 
+    query_rewrite_model: str;
+    decision_model: str;
+    generator_model: str;
+
+    tavily_api_key: str
+    voyage_api_key : str;
+
+    base_url: str;
+
     @field_validator("database_url")
     @classmethod
     def database_url_is_postgres(cls, value: str) -> str:
