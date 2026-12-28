@@ -4,6 +4,8 @@ from typesafe_sdk import Noul;
 from app.schemas.question_doc_rel import QUESTIONS;
 from app.schemas.question_sen_rel import QUESTIONS as SENTENCE_QUESTIONS;
 from app.schemas.question_need_retrieval import QUESTIONS as RETRIEVAL_QUESTIONS;
+from app.schemas.question_is_ans_sup import QUESTIONS as ANSWER_SUPPORT_QUESTIONS;
+from app.schemas.question_is_ans_correct import QUESTIONS as ANSWER_CORRECT_QUESTIONS;
 
 class DecisionGateway :
     def __init__(
@@ -81,6 +83,32 @@ class DecisionGateway :
         );
 
         return score >= self.correct_threshold;
+
+    def is_answer_supported(
+            self, user_query: str, answer: str, context: str) -> bool:
+        prompt = (
+            f"User query: {user_query}\n"
+            f"Answer: {answer}\n"
+            f"Context: {context}"
+        );
+        score = self._call_decision_model(
+            ANSWER_SUPPORT_QUESTIONS,
+            prompt,
+            "is_answer_supported"
+        );
+
+        return score >= self.correct_threshold;
+
+    def is_answer_correct(self, query: str, answer: str) -> bool:
+        prompt = f"Query: {query}\nAnswer: {answer}";
+        score = self._call_decision_model(
+            ANSWER_CORRECT_QUESTIONS,
+            prompt,
+            "is_answer_correct"
+        );
+
+        return score >= self.correct_threshold;
+
 
     @classmethod
     def from_settings(cls, settings: Settings) -> "DecisionGateway" :

@@ -12,4 +12,8 @@ class GraphState(BaseModel) :
     distilled_context: str = "";
     documents: list[RetrievedChunk] = Field(default_factory=list);
     verdict: str = "";
-
+    answer: str = "";
+    is_ans_supported: bool;
+    utility_sufficient: bool;
+    subqueries: list[str];
+    unsupported_claims: list[str];
