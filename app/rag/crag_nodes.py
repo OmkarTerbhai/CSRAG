@@ -4,6 +4,7 @@ from app.rag.decision_gateway import DecisionGateway;
 from app.rag.web_search import TavilyWebSearch;
 from app.rag.state import GraphState;
 from app.schemas.retrieval import RetrievedChunk;
+from app.repositories.vector_repository import VectorRepository;
 
 
 _SENTENCE_CHUNKER = SentenceChunker(
@@ -14,19 +15,12 @@ _SENTENCE_CHUNKER = SentenceChunker(
     min_characters_per_sentence=1
 );
 
-class ChunkRetriever :
-    def search(
-            self,
-            query: str,
-            k: int | None = None
-    ) -> list[Document]: ...
-
 
 class CragNodes :
 
     def __init__(
             self,
-            retriever: ChunkRetriever,
+            retriever: VectorRepository,
             decisions: DecisionGateway,
             web_search: TavilyWebSearch | None = None
     ) -> None :

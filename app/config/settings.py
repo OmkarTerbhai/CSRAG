@@ -34,6 +34,8 @@ class Settings(BaseSettings):
 
     base_url: str;
 
+    upload_dir: str = "/uploads"
+
     @field_validator("database_url")
     @classmethod
     def database_url_is_postgres(cls, value: str) -> str:

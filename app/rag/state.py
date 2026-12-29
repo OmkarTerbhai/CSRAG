@@ -17,3 +17,5 @@ class GraphState(BaseModel) :
     utility_sufficient: bool;
     subqueries: list[str];
     unsupported_claims: list[str];
+    needs_retrieval: bool;
+    supported: bool;
