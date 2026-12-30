@@ -25,6 +25,7 @@ _REWRITE_PROMPT = """The previous answer was not fully supported.
 List the unsupported claims, rewrite the query so retrieval can find the missing facts, and add focused subqueries when useful.
 If nothing needs rewriting, return the original query.
 
+
 Query:
 {query}
 
