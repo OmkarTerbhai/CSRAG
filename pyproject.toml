@@ -20,6 +20,8 @@ dependencies = [
     "langchain-tavily>=0.2.18",
     "typesafe-sdk>=0.7.6",
     "langchain-openrouter>=0.3.1",
+    "python-multipart>=0.0.37",
+    "tokenizers>=0.14,<1",
 ]
 
 [dependency-groups]

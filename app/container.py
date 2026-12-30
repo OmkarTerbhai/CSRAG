@@ -12,6 +12,12 @@ from pathlib import Path;
 from app.rag.csrag_graph import compile_csrag_graph;
 from app.rag.crag_nodes import CragNodes;
 from app.rag.srag_nodes import SragNodes;
+from app.services.document_service import DocumentService;
+from app.services.impl.document_svc_impl import DocumentServiceImpl;
+from app.services.ingestion_service import IngestionService;
+from app.services.impl.ingestion_svc_impl import IngestionServiceImpl;
+from app.services.impl.query_svc_impl import QueryServiceImpl;
+from app.services.query_service import QueryService;
 
 @dataclass
 class AppContainer :
@@ -19,14 +25,15 @@ class AppContainer :
     Process wide dependencies built once during app startup
     """
     settings: Settings;
-    database: Database;
-    documents: DocumentRepository;
     vectors: VectorRepository;
     chunker: SectionChunker;
     decision: DecisionGateway;
     generation: GenerationGateway;
     web_search: TavilyWebSearch;
     graph: CompiledStateGraph;
+    query_service: QueryService;
+    ingestion_service: IngestionService;
+    document_service: DocumentService;
 
     def close(self) -> None :
         self.database.close();
@@ -37,8 +44,6 @@ def build_container(settings: Settings) -> AppContainer :
     """
     Path(settings.upload_dir).mkdir(parents=True, exist_ok=True);
 
-    database = open_database(settings.database_url);
-    documents = DocumentRepository(database.sessions);
     vectors = VectorRepository.from_settings(settings);
     chunker = SectionChunker.from_settings(settings);
     decisions = DecisionGateway.from_settings(settings);
@@ -57,14 +62,24 @@ def build_container(settings: Settings) -> AppContainer :
         )
     );
 
+    query_service = QueryServiceImpl(graph);
+    ingestion_service = IngestionServiceImpl(
+        vectors,
+        settings.upload_dir,
+        chunk_size=settings.chunk_size,
+        chunk_overlap=settings.chunk_overlap,
+    );
+    document_service = DocumentServiceImpl(settings.upload_dir);
+
     return AppContainer(
         settings=settings,
-        database=database,
-        documents=documents,
         vectors=vectors,
         chunker=chunker,
         decision=decisions,
         generation=generation,
         web_search=web_search,
-        graph=graph
+        graph=graph,
+        query_service=query_service,
+        ingestion_service=ingestion_service,
+        document_service=document_service,
     );

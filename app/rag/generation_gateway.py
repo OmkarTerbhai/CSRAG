@@ -61,14 +61,10 @@ class GenerationGateway :
 
 
     def rewrite_query(self, query: str, answer: str, context: str) -> QueryRewrite :
-
-        try :
-            result = self._rewrite_llm.invoke(
-                _REWRITE_PROMPT.format(query, answer, context)
-            );
-            parsed = self._as_rewrite(result);
-        except Exception:
-            parsed = None;
+        result = self._rewrite_llm.invoke(
+            _REWRITE_PROMPT.format(query=query, answer=answer, context=context)
+        );
+        parsed = self._as_rewrite(result);
 
         if parsed is None or not parsed.rewritten_query.strip() :
             return QueryRewrite(unsupported_claims=[], rewritten_query=query, subqueries=[]);
@@ -77,17 +73,13 @@ class GenerationGateway :
 
 
     def answer(self, llm: StructuredLLM, prompt: str) -> GeneratedAnswer :
-
-        try :
-            response = llm.invoke(prompt);
-            parsed = self._as_answer(response);
-        except Exception :
-            parsed = None;
+        response = llm.invoke(prompt);
+        parsed = self._as_answer(response);
 
         if parsed is None :
-            return GeneratedAnswer(answer="", abstained=True);
+            raise TypeError("Answer model returned an unsupported response type");
         if not parsed.answer.strip() :
-            return GeneratedAnswer(answer=parsed.answer, abstained=True);
+            raise ValueError("Answer model returned an empty answer");
 
         return parsed;
 

@@ -23,7 +23,7 @@ def route_after_grade(state: GraphState) -> GradeRoute :
         return "expand_with_web";
 
 def route_after_support(state: GraphState) -> SupportRoute :
-    if state.supported == "supported" or _hit_loop_cap(state) :
+    if state.is_ans_supported or _hit_loop_cap(state) :
         return "check_utility";
     else :
         return "rewrite_and_retry";

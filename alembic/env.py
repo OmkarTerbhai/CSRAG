@@ -14,14 +14,6 @@ if config.config_file_name is not None:
 target_metadata = Base.metadata
 
 
-def database_url() -> str:
-    configured = config.get_main_option("sqlalchemy.url")
-    if configured and not configured.startswith("driver://"):
-        return configured
-    from app.config.settings import Settings
-
-    return Settings().database_url
-
 
 def run_migrations_offline() -> None:
     context.configure(

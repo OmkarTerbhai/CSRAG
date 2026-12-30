@@ -1,7 +1,7 @@
 from pathlib import Path, PureWindowsPath
 from uuid import uuid4
 
-from chonkie import RecursiveChunker
+from chonkie import OverlapRefinery, RecursiveChunker
 from fastapi import HTTPException
 from langchain_core.documents import Document
 
@@ -14,9 +14,25 @@ class IngestionServiceImpl(IngestionService):
         self,
         vector_repo: VectorRepository,
         upload_dir: str | Path = "uploads",
+        chunk_size: int = 1000,
+        chunk_overlap: int = 100,
     ) -> None:
         super().__init__(vector_repo)
+        if chunk_size < 1 or chunk_overlap < 1 or chunk_overlap >= chunk_size:
+            raise ValueError("Chunk size and overlap must be positive, with overlap less than chunk size")
         self.converted_dir = Path(upload_dir) / "converted"
+        self._chunker = RecursiveChunker(
+            tokenizer="word",
+            chunk_size=chunk_size,
+            min_characters_per_chunk=25,
+        )
+        self._overlap_refinery = OverlapRefinery(
+            tokenizer="word",
+            context_size=chunk_overlap,
+            method="prefix",
+            merge=False,
+            inplace=False,
+        )
 
     @staticmethod
     def _validate_markdown_file_name(file_name: str | None) -> str:
@@ -52,12 +68,7 @@ class IngestionServiceImpl(IngestionService):
         if not markdown.strip():
             raise HTTPException(status_code=400, detail="Markdown file is empty")
 
-        chunker = RecursiveChunker(
-            tokenizer="word",
-            chunk_size=250,
-            min_characters_per_chunk=25,
-        )
-        chunks = chunker.chunk(markdown)
+        chunks = self._overlap_refinery.refine(self._chunker.chunk(markdown))
         if not chunks:
             raise HTTPException(
                 status_code=400,
@@ -67,7 +78,11 @@ class IngestionServiceImpl(IngestionService):
         document_id = uuid4()
         documents = [
             Document(
-                page_content=chunk.text,
+                page_content=(
+                    f"{chunk.context} \t {chunk.text}"
+                    if getattr(chunk, "context", None)
+                    else chunk.text
+                ),
                 metadata={
                     "source": file_name,
                     "chunk_index": index,

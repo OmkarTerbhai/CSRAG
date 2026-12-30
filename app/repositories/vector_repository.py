@@ -31,7 +31,7 @@ class VectorRepository :
             client=QdrantClient(url=settings.qdrant_url),
             collection_name=settings.qdrant_collection_name,
             search_k=settings.search_k,
-            embedding=VoyageAIEmbeddings(model=settings.embedding_model)
+            embedding=VoyageAIEmbeddings(model=settings.embedding_model, api_key=settings.voyage_api_key)
         );
 
     def _ensure_collection(self) -> None :

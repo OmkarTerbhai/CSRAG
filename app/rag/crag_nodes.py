@@ -98,7 +98,7 @@ class CragNodes :
 
     def _split_sentences(self, documents: list[RetrievedChunk]) -> list[str] :
 
-        sentences = list[str] = [];
+        sentences: list[str] = [];
 
         for doc in documents :
             for sentence in _SENTENCE_CHUNKER.chunk(doc.content) :

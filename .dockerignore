@@ -1,6 +1,6 @@
 .git
 .venv
-.env
+app/config/.env
 .pytest_cache
 .mypy_cache
 .ruff_cache

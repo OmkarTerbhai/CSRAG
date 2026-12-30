@@ -24,7 +24,13 @@ class DecisionGateway :
 
 
     def _call_decision_model(self, questions: dict[str, Noul], prompt: str, noul_key: str):
-        client = get_typesafe_client(prompt, self.api_key, self.model, self.base_url, questions);
+        client = get_typesafe_client(
+            prompt=prompt,
+            api_key=self.api_key,
+            base_url=self.base_url,
+            model=self.model,
+            questions=questions
+        );
         typesafe_res = client();
         res = typesafe_res.nouls[noul_key];
         is_document_relevant = res.noul;

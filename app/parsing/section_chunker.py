@@ -23,14 +23,14 @@ class SectionChunker :
             raise ValueError("Overlap must be less than Chunk Size");
 
         self.chunk_size = chunk_size;
-        self.overlap = overlap;
+        self.chunk_overlap = overlap;
         self.chef = MarkdownChef(tokenizer="word");
         self.text = RecursiveChunker(
             tokenizer="word",
             chunk_size=chunk_size,
             rules=_RULES
         )
-        self.overlap = OverlapRefinery(
+        self.overlap_refinery = OverlapRefinery(
             tokenizer="word",
             context_size=overlap,
             method="prefix",
@@ -66,6 +66,7 @@ class SectionChunker :
 
         return f"{prefix}\n\n{part}";
 
+    @staticmethod
     def _word_count(text: str) -> int:
         return len(text.split());
 
@@ -77,7 +78,7 @@ class SectionChunker :
         if self._word_count(collapsed) <= self.chunk_size :
             return [collapsed];
 
-        chunks = self.overlap.refine(self.text.chunk(collapsed));
+        chunks = self.overlap_refinery.refine(self.text.chunk(collapsed));
         parts:list[str] = [];
 
         for chunk in chunks :
